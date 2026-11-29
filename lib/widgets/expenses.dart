@@ -68,6 +68,10 @@ class _ExpensesState extends State<Expenses>{
 
   @override
   Widget build(BuildContext context) {
+    var width = MediaQuery.of(context).size.width;
+    // print("width ${MediaQuery.of(context).size.width}");
+    // print("Height ${MediaQuery.of(context).size.height}");
+
     Widget mainContent = const Center(
       child: Text("No Expenses found. Click + to add one!"),
     );
@@ -87,9 +91,14 @@ class _ExpensesState extends State<Expenses>{
           ),
         ],
       ),
-      body: Column(
+      body: width < 600 ? Column(
         children: [
-          Chart(expenses: _registeredExpenses),
+          Expanded(child: Chart(expenses: _registeredExpenses)),
+          Expanded(child: mainContent),
+        ],
+      ) : Row(
+        children: [
+          Expanded(child: Chart(expenses: _registeredExpenses)),
           Expanded(child: mainContent),
         ],
       ),
