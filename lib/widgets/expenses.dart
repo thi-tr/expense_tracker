@@ -43,7 +43,10 @@ class _ExpensesState extends State<Expenses>{
 
 
   void _openAddExpenseOverlay(){
-    showModalBottomSheet(context: context, builder: (ctx) => NewExpense(onAddExpense:_addExpense));
+    showModalBottomSheet(
+      context: context, 
+      builder: (ctx) => NewExpense(onAddExpense:_addExpense),
+      useSafeArea: true);
   }
   final List<Expense> _registeredExpenses = [
     Expense(
