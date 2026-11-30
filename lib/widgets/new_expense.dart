@@ -215,6 +215,7 @@ class _NewExpenseState extends State<NewExpense>{
                         },
                         child: const Text('Cancel'),
                       ),
+                      SizedBox(width: 5),
                       ElevatedButton(
                         onPressed: () {
                           // print(_titleController.text);

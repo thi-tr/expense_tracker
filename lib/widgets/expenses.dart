@@ -46,7 +46,8 @@ class _ExpensesState extends State<Expenses>{
     showModalBottomSheet(
       context: context, 
       builder: (ctx) => NewExpense(onAddExpense:_addExpense),
-      useSafeArea: true);
+      useSafeArea: true,
+      isScrollControlled: true);
   }
   final List<Expense> _registeredExpenses = [
     Expense(
