@@ -1,6 +1,8 @@
 import 'package:expense_tracker/models/expense.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:flutter/cupertino.dart';
+import 'dart:io';
 
 final formatter = DateFormat.yMd();
 
@@ -46,23 +48,7 @@ class _NewExpenseState extends State<NewExpense>{
     if(_titleController.text.trim().isEmpty || 
         amountIsInvalid || 
         _selectedDate == null){
-      showDialog(
-        context: context, 
-        builder: (ctx) => AlertDialog(
-          title: const Text("Invalid Input"),
-          content: const Text(
-            "Please make sure to put in a valid title, price, and date",
-          ),
-          actions: [
-            TextButton(
-              onPressed: (){
-               Navigator.pop(ctx);
-              },
-             child: Text("Okay!"),
-            ),
-          ],
-        ),
-      );
+          _showDialog();
       return;
     }
     //Save the stuff
@@ -75,6 +61,44 @@ class _NewExpenseState extends State<NewExpense>{
       ),
     );
     Navigator.pop(context);
+  }
+
+  void _showDialog(){
+    if(Platform.isIOS){
+      showCupertinoDialog(
+        context: context, 
+        builder: (ctx) =>  CupertinoAlertDialog(
+          title: const Text('Invalid Input!'),
+          content: const Text(
+            'Please make sure valid title, amount, date were entered!'),
+          actions: [
+            TextButton(
+              onPressed: (){
+                Navigator.pop(ctx);
+              }, 
+              child: const Text('Okay'))
+          ],
+        ),
+      );
+    } else {
+      showDialog(
+        context: context, 
+        builder: (ctx) => AlertDialog(
+          title: const Text("Invalid Input"),
+          content: const Text(
+            "Please make sure to put in a valid title, price, and date!",
+          ),
+          actions: [
+            TextButton(
+              onPressed: (){
+               Navigator.pop(ctx);
+              },
+             child: Text("Okay!"),
+            ),
+          ],
+        ),
+      );
+    }
   }
 
   @override
